@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>森本　郁　先生クイズ！</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', '丸ゴシック', 'Hiragino Maru Gothic Pro', sans-serif;
+    background-color: #fef9e7; /* やさしいクリーム色 */
+    text-align: center;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    color: #ff6f61;
+    font-size: 2em;
+    margin-bottom: 5px;
+  }
+  p.desc {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 30px;
+  }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .card-container {
+    perspective: 1000px;
+    width: 300px;
+    height: 220px;
+  }
+  .card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+  }
+  .card.flipped {
+    transform: rotateY(180deg);
+  }
+  .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    padding: 15px;
+    box-sizing: border-box;
+  }
+  /* 問題の面（おもて） */
+  .front {
+    background-color: #ffffff;
+    border: 5px solid #fbdc8e;
+  }
+  /* 答えの面（うら） */
+  .back {
+    background-color: #ffe6e6;
+    border: 5px solid #ffb3ba;
+    transform: rotateY(180deg);
+  }
+  .question-text {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+  .answer-text {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #e74c3c;
+    margin-bottom: 10px;
+  }
+  .comment {
+    font-size: 1em;
+    color: #444;
+    line-height: 1.4;
+  }
+  .btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.2s;
+  }
+  .btn:hover {
+    background-color: #2980b9;
+  }
+  .btn-back {
+    background-color: #95a5a6;
+    margin-top: 15px;
+    padding: 8px 16px;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+
+  <h1>✨ 2ねん2くみ 森本　郁　先生 クイズ ✨</h1>
+  <p class="desc">「こたえをみる」をおすと、カードが めくれるよ！</p>
+
+  <div class="grid">
+    <!-- 第1問 -->
+    <div class="card-container">
+      <div class="card" id="card1">
+        <div class="face front">
+          <div class="question-text">先生の なまえの「郁」は<br>なんと よむでしょうか？</div>
+          <button class="btn" onclick="flipCard('card1')">こたえをみる</button>
+        </div>
+        <div class="face back">
+          <div class="answer-text">かおる</div>
+          <div class="comment">男の先生だけど「かおる」ってよむんだよ！</div>
+          <button class="btn btn-back" onclick="flipCard('card1')">もどす</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第2問 -->
+    <div class="card-container">
+      <div class="card" id="card2">
+        <div class="face front">
+          <div class="question-text">先生が いちばん すきな<br>色（いろ）は なんでしょうか？</div>
+          <button class="btn" onclick="flipCard('card2')">こたえをみる</button>
+        </div>
+        <div class="face back">
+          <div class="answer-text">ピンク</div>
+          <div class="comment">ピンク色の ものをみつけたら おしえてね！</div>
+          <button class="btn btn-back" onclick="flipCard('card2')">もどす</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第3問 -->
+    <div class="card-container">
+      <div class="card" id="card3">
+        <div class="face front">
+          <div class="question-text">先生が すきな どうぶつは<br>なんでしょうか？</div>
+          <button class="btn" onclick="flipCard('card3')">こたえをみる</button>
+        </div>
+        <div class="face back">
+          <div class="answer-text">ねこ 🐱</div>
+          <div class="comment">にゃー！みんなは なにが すきかな？</div>
+          <button class="btn btn-back" onclick="flipCard('card3')">もどす</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第4問 -->
+    <div class="card-container">
+      <div class="card" id="card4">
+        <div class="face front">
+          <div class="question-text">先生が にがてな どうぶつは<br>なんでしょうか？</div>
+          <button class="btn" onclick="flipCard('card4')">こたえをみる</button>
+        </div>
+        <div class="face back">
+          <div class="answer-text">いぬ 🐶</div>
+          <div class="comment">いぬを みたら にげます。</div>
+          <button class="btn btn-back" onclick="flipCard('card4')">もどす</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第5問 (新しく分けた問題) -->
+    <div class="card-container">
+      <div class="card" id="card5">
+        <div class="face front">
+          <div class="question-text">先生が にがてな のみものは<br>なんでしょうか？</div>
+          <button class="btn" onclick="flipCard('card5')">こたえをみる</button>
+        </div>
+        <div class="face back">
+          <div class="answer-text" style="font-size: 1.5em; margin-bottom: 5px;">ぎゅうにゅう 🥛</div>
+          <div class="comment" style="font-size: 0.85em; text-align: left;">うまれたときから、おいしいと おもったことがないから。<br>だけど きゅうしょくでは がんばって のんでいるよ！</div>
+          <button class="btn btn-back" style="margin-top: 10px;" onclick="flipCard('card5')">もどす</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第6問 -->
+    <div class="card-container">
+      <div class="card" id="card6">
+        <div class="face front">
+          <div class="question-text">先生の たんじょうびは<br>いつでしょうか？</div>
+          <button class="btn" onclick="flipCard('card6')">こたえをみる</button>
+        </div>
+        <div class="face back">
+          <div class="answer-text">4月11日</div>
+          <div class="comment">あれ？もうすぐだ！おめでとうって いってくれたら うれしいな！</div>
+          <button class="btn btn-back" onclick="flipCard('card6')">もどす</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第7問 -->
+    <div class="card-container">
+      <div class="card" id="card7">
+        <div class="face front">
+          <div class="question-text">先生が とくいな ことは<br>なんでしょうか？</div>
+          <button class="btn" onclick="flipCard('card7')">こたえをみる</button>
+        </div>
+        <div class="face back">
+          <div class="answer-text">パソコン 💻</div>
+          <div class="comment" style="font-size: 0.85em; text-align: left;">パソコンのことは、がっこうの だれよりも とくいな じしんがあります。<br>今年１年で みんなのパソコンスキルも パワーアップしちゃいます！</div>
+          <button class="btn btn-back" style="margin-top: 10px;" onclick="flipCard('card7')">もどす</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第8問 -->
+    <div class="card-container">
+      <div class="card" id="card8">
+        <div class="face front">
+          <div class="question-text">先生は どこで うまれた<br>でしょうか？</div>
+          <button class="btn" onclick="flipCard('card8')">こたえをみる</button>
+        </div>
+        <div class="face back">
+          <div class="answer-text" style="font-size: 1.5em; margin-bottom: 5px;">おおさか 🐙</div>
+          <div class="comment" style="font-size: 0.9em;">きょねん おこなわれた「ばんぱく」の かいじょうの ちかくだよ！</div>
+          <button class="btn btn-back" style="margin-top: 10px;" onclick="flipCard('card8')">もどす</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function flipCard(cardId) {
+      document.getElementById(cardId).classList.toggle('flipped');
+    }
+  </script>
+
+</body>
+</html>
